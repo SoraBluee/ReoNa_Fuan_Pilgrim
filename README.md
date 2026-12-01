@@ -1,2 +1,2 @@
 # ReoNa_Fuan_Pilgrim
-ReoNa圣地巡礼
+ReoNa不安俱乐部圣地巡礼
