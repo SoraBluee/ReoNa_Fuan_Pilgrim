@@ -1,5 +1,5 @@
 export const categoryLabels={manga:'漫画',novel:'小说',food:'食物'};
-export const officialImageOrigins=['https://magazine.jp.square-enix.com','https://www.akitashoten.co.jp','https://dvs-cover.kodansha.co.jp','https://youngjump.jp','https://sbc.e-comi.shogakukan.co.jp','https://cdn.kdkw.jp','https://static.ichijinsha.co.jp','https://static-data.ichijinsha.co.jp','https://ultra.shueisha.co.jp','https://dw9to29mmj727.cloudfront.net'];
+export const officialImageOrigins=['https://magazine.jp.square-enix.com','https://www.akitashoten.co.jp','https://d1xf7u1a37nxei.cloudfront.net','https://dvs-cover.kodansha.co.jp','https://youngjump.jp','https://sbc.e-comi.shogakukan.co.jp','https://cdn.kdkw.jp','https://static.ichijinsha.co.jp','https://static-data.ichijinsha.co.jp','https://ultra.shueisha.co.jp','https://dw9to29mmj727.cloudfront.net'];
 export function availableCategories(items){return Object.keys(categoryLabels).filter(id=>items.some(item=>item.category===id));}
 export function recommendationRoute(hash,items){
  const categories=availableCategories(items);let parts=[];try{parts=hash.replace(/^#/,'').split('/').map(decodeURIComponent);}catch{}
