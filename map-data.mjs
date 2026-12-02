@@ -7,7 +7,7 @@ export function placeRegionId(place){
  const p=place.position;return !place.region&&p&&p.lat>=27.8&&p.lat<=28.6&&p.lng>=129&&p.lng<=130.1?'amami':null;
 }
 export const regionOptions=rows=>regions.filter(r=>rows.some(row=>placeRegionId(row.place)===r.id));
-// One marker per stable place ID. Associations retain every work/entry pair.
+// One marker per stable place ID. Hide a generic map placeholder once its work has an image at that place.
 export function placeIndex(data){
  const rows=new Map(data.places.filter(p=>p.position).map(p=>[p.id,{place:p,associations:[]}]));
  const works=new Map(data.works.map(w=>[w.id,w]));
@@ -17,6 +17,17 @@ export function placeIndex(data){
   const row=rows.get(location.placeId);if(!row)continue;
   const key=group.workId+':'+entry.id;
   if(!row.associations.some(a=>a.key===key))row.associations.push({key,work:works.get(group.workId),entry,matchStatus:location.matchStatus,hasImage:referenceKeys.has(key)||(entry.photoIds||[]).some(id=>photoIds.has(id))});
+ }
+ for(const row of rows.values()){
+  if(!row.place.id.startsWith('map-'))continue;
+  const placeholderId='map-ref-'+row.place.id.slice(4);
+  const worksWithImages=new Set(row.associations.filter(association=>association.hasImage).map(association=>association.work.id));
+  row.associations=row.associations.filter(association=>{
+   const {entry,hasImage,matchStatus,work}=association;
+   const generic=!hasImage&&entry.id===placeholderId&&entry.reference?.type==='unresolved'&&matchStatus==='unverified'
+    &&!(entry.photoIds?.length)&&entry.locations.length===1&&!entry.locations[0].viewpoint;
+   return !generic||!worksWithImages.has(work.id);
+  });
  }
  return [...rows.values()];
 }
