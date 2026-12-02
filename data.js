@@ -2768,6 +2768,26 @@ window.REONA_DATA = {
         "width": 1600,
         "height": 900
       }
+    },
+    {
+      "id": "reference-ec59d7991f3788223719",
+      "workId": "nai-nai",
+      "entryId": "map-ref-9983d5a42ee3d536",
+      "src": "assets/processed/nai-nai/f72ca28c4c0eded998f8.webp",
+      "thumbnail": "assets/processed/nai-nai/f72ca28c4c0eded998f8-thumb.webp",
+      "copyright": "Original work rights holders",
+      "permission": "website-approved",
+      "processing": {
+        "profileId": "reference-web-v1",
+        "preset": "resize-only",
+        "maxEdge": 1600,
+        "thumbnailMaxEdge": 640,
+        "format": "webp",
+        "quality": 90,
+        "thumbnailQuality": 86,
+        "width": 1280,
+        "height": 720
+      }
     }
   ],
   "photos": [],
