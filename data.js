@@ -2788,6 +2788,26 @@ window.REONA_DATA = {
         "width": 1280,
         "height": 720
       }
+    },
+    {
+      "id": "reference-439ca4a6f3c7651ad3d0",
+      "workId": "heart",
+      "entryId": "image-439ca4a6f3c7651ad3d0",
+      "src": "assets/processed/heart/0abea84329c1550461ec.webp",
+      "thumbnail": "assets/processed/heart/0abea84329c1550461ec-thumb.webp",
+      "copyright": "Original work rights holders",
+      "permission": "website-approved",
+      "processing": {
+        "profileId": "reference-web-v1",
+        "preset": "resize-only",
+        "maxEdge": 1600,
+        "thumbnailMaxEdge": 640,
+        "format": "webp",
+        "quality": 90,
+        "thumbnailQuality": 86,
+        "width": 1282,
+        "height": 721
+      }
     }
   ],
   "photos": [],
@@ -4711,6 +4731,20 @@ window.REONA_DATA = {
           "locations": [
             {
               "placeId": "map-74deb464c58b0de9",
+              "matchStatus": "unverified",
+              "viewpoint": null
+            }
+          ],
+          "photoIds": []
+        },
+        {
+          "id": "image-439ca4a6f3c7651ad3d0",
+          "reference": {
+            "type": "unresolved"
+          },
+          "locations": [
+            {
+              "placeId": "map-29a89224af4d60b9",
               "matchStatus": "unverified",
               "viewpoint": null
             }
